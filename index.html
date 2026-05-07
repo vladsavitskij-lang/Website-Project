@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordFlip</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== HOME VIEW ========== -->
+  <div id="view-home" class="view active">
+    <header>
+      <div class="logo">🃏 WordFlip</div>
+      <p class="tagline">Expand your English vocabulary, one flip at a time</p>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-number" id="stat-total">0</span>
+        <span class="stat-label">Total cards</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="stat-learned">0</span>
+        <span class="stat-label">Learned</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="stat-remaining">0</span>
+        <span class="stat-label">Remaining</span>
+      </div>
+    </div>
+
+    <!-- Overall progress bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="home-progress-bar"></div>
+    </div>
+    <p class="progress-label" id="home-progress-label">0% learned</p>
+
+    <!-- Category filter -->
+    <div class="category-section">
+      <p class="category-label">Practice by category:</p>
+      <div class="category-pills" id="category-pills">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <div class="home-buttons">
+      <button class="btn btn-primary" id="btn-start">▶ Start Session</button>
+      <button class="btn btn-secondary" id="btn-my-words">✏️ My Words</button>
+      <button class="btn btn-ghost" id="btn-reset">↺ Reset Progress</button>
+    </div>
+  </div>
+
+  <!-- ========== SESSION VIEW ========== -->
+  <div id="view-session" class="view">
+    <div class="session-header">
+      <button class="btn-back" id="btn-back-session">← Back</button>
+      <div class="session-progress">
+        <span id="session-counter">1 / 10</span>
+        <div class="progress-container slim">
+          <div class="progress-bar" id="session-progress-bar"></div>
+        </div>
+      </div>
+      <!-- Shuffle button -->
+      <button class="btn-shuffle" id="btn-shuffle" title="Shuffle remaining cards">🔀</button>
+    </div>
+
+    <!-- Category badge showing active filter -->
+    <div class="session-category-badge" id="session-category-badge"></div>
+
+    <!-- The flashcard -->
+    <div class="card-scene" id="card-scene">
+      <div class="card" id="flashcard">
+        <div class="card-face card-front">
+          <span class="card-lang-label">🇺🇦 Ukrainian</span>
+          <div class="card-word" id="card-front-word">слово</div>
+          <p class="card-hint">Tap to reveal</p>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-lang-label">🇬🇧 English</span>
+          <div class="card-word" id="card-back-word">word</div>
+          <p class="card-hint">How did you do?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating buttons — hidden until card is flipped -->
+    <div class="rating-buttons" id="rating-buttons">
+      <button class="btn btn-knew" id="btn-knew">✅ I knew it!</button>
+      <button class="btn btn-learning" id="btn-learning">🔁 Still learning</button>
+    </div>
+
+    <p class="flip-prompt" id="flip-prompt">Tap the card to flip it</p>
+  </div>
+
+  <!-- ========== SUMMARY VIEW ========== -->
+  <div id="view-summary" class="view">
+    <div class="summary-card">
+      <div class="summary-emoji" id="summary-emoji">🎉</div>
+      <h2 id="summary-title">Session Complete!</h2>
+      <p id="summary-message">Great work!</p>
+
+      <div class="summary-stats">
+        <div class="summary-stat green">
+          <span id="summary-knew">0</span>
+          <small>Knew it</small>
+        </div>
+        <div class="summary-stat orange">
+          <span id="summary-learning">0</span>
+          <small>Still learning</small>
+        </div>
+      </div>
+
+      <div class="summary-buttons">
+        <button class="btn btn-primary" id="btn-session-again">▶ Practice Again</button>
+        <button class="btn btn-secondary" id="btn-home-from-summary">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MY WORDS VIEW ========== -->
+  <div id="view-my-words" class="view">
+    <div class="my-words-header">
+      <button class="btn-back" id="btn-back-words">← Back</button>
+      <h2>My Words</h2>
+    </div>
+
+    <div class="add-word-form">
+      <h3>Add a new word pair</h3>
+      <div class="form-row">
+        <input type="text" id="input-ukrainian" placeholder="Ukrainian word" maxlength="60" />
+        <input type="text" id="input-english" placeholder="English meaning" maxlength="60" />
+      </div>
+      <!-- Category input with datalist for autocomplete of existing categories -->
+      <div class="form-row-category">
+        <label for="input-category">Category:</label>
+        <input
+          type="text"
+          id="input-category"
+          placeholder="e.g. Business, Travel…"
+          maxlength="40"
+          list="category-suggestions"
+          autocomplete="off"
+        />
+        <datalist id="category-suggestions">
+          <!-- Populated by JS with existing categories -->
+        </datalist>
+      </div>
+      <button class="btn btn-primary" id="btn-add-word">+ Add Card</button>
+      <p class="form-error" id="form-error"></p>
+    </div>
+
+    <!-- List of custom cards -->
+    <div class="custom-cards-list" id="custom-cards-list">
+      <h3>Your custom cards <span id="custom-count">(0)</span></h3>
+      <div id="custom-cards-container">
+        <p class="empty-state">No custom cards yet. Add your first one above!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
